@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+  <div class="container-fluid">
+    <a class="navbar-brand title-8bit" routerLink="/">UFO Battle</a>
+    
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a class="nav-link" routerLink="/preferences" routerLinkActive="active">Preferences</a>
+      <a class="nav-link" routerLink="/play" routerLinkActive="active">Play</a>
+      <a class="nav-link" routerLink="/records" routerLinkActive="active">Records</a>
+    </div>
+
+    <div class="navbar-nav ms-auto">
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a class="nav-link" routerLink="/register" routerLinkActive="active">Register</a>
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+      </ng-container>
+
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <span class="nav-link text-info" style="pointer-events: none;">
+          <i class="bi bi-person"></i> {{ authService.getUsername() }}
+        </span>
+        <a class="nav-link" (click)="onLogout()" style="color: #ff4444 !important; cursor: pointer;">
+          Logout
+        </a>
+      </ng-container>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4 main-frame">
+  <router-outlet></router-outlet>
+</div>

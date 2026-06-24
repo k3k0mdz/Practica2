@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background: url("/img/space-bg.png") no-repeat center center fixed;
+    background-size: cover;
+    background-color: #000;
+    color: #ffffff;
+    font-family: 'Trebuchet MS', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.title-8bit {
+    font-family: 'Press Start 2P', cursive;
+    color: #00ffff;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Estilo para los enlaces del menú */
+.nav-link {
+    font-family: 'Courier New', Courier, monospace; 
+    color: #00ffff !important;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    text-shadow: 0 0 10px #00ffff;
+    transform: scale(1.1);
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #00ffff;
+}
+.audio-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #00ffcc;
+  }
+  
+  .volume-slider {
+    width: 80px;
+    margin: 0 10px;
+    accent-color: #00ffcc;
+  }
+  
+  .volume-text {
+    color: #00ffcc;
+    min-width: 40px;
+  }
+
+
+.container {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #00ffff;
+    min-height: 400px;
+}
+

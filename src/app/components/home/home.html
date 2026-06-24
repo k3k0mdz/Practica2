@@ -1,0 +1,22 @@
+<div class="home-container">
+    <div class="welcome-card">
+      <h1 class="game-title">UFO BATTLE</h1>
+      
+      <div class="hero-image">
+        <img src="assets/img/xwing_player.png" alt="UFO Game">
+      </div>
+  
+      <p class="description">
+        Defiende la Tierra de la invasión alienígena. ¡Acumula puntos y entra en el Ranking oficial!
+      </p>
+  
+      <div class="actions">
+        <button routerLink="/play" class="btn btn-play">JUGAR AHORA</button>
+        
+        <div class="auth-links" *ngIf="!authService.isLoggedIn()">
+          <button routerLink="/login" class="btn btn-outline">Identificarse</button>
+          <button routerLink="/register" class="btn btn-outline">Registro</button>
+        </div>
+      </div>
+    </div>
+  </div>

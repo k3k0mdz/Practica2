@@ -1,0 +1,36 @@
+<div class="text-center text-light">
+    <h2 class="mb-4 title-8bit">Preferences</h2>
+    
+    <div class="container">
+        <form (submit)="savePreferences()" id="preferencesForm" class="mx-auto" style="max-width:400px; text-align:left;">
+            
+            <div class="mb-3">
+                <label class="form-label">Number of UFOs</label>
+                <select name="numUfos" [(ngModel)]="prefs.numUfos" class="form-select">
+                    <option [value]="1">1</option>
+                    <option [value]="5">5 (Default)</option>
+                    <option [value]="9">9</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Game Time (seconds)</label>
+                <select name="gameTime" [(ngModel)]="prefs.gameTime" class="form-select">
+                    <option [value]="60">60 (Default)</option>
+                    <option [value]="10">10</option>
+                    <option [value]="120">120</option>
+                    <option [value]="180">180</option>
+                </select>
+            </div>
+
+            <div class="form-check mb-4">
+                <input type="checkbox" name="doubleSpeed" [(ngModel)]="prefs.doubleSpeed" class="form-check-input" id="checkSpeed">
+                <label class="form-check-label" for="checkSpeed">Enable Double Speed</label>
+            </div>
+
+            <button type="submit" class="btn btn-play w-100">Save and Play</button>
+        </form>
+
+        <p *ngIf="message" class="mt-3" style="color: #00ffff;">{{ message }}</p>
+    </div>
+</div>

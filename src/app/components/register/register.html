@@ -1,0 +1,41 @@
+<div class="text-center text-light">
+  <h2 class="title-8bit mb-4">Register new User</h2>
+
+  <form (submit)="onRegister()" class="mx-auto" style="max-width:400px; text-align:left;">
+    <div class="mb-3">
+      <label class="form-label">User</label>
+      <input type="text" name="username" [(ngModel)]="userData.username" 
+             (blur)="checkUsername()" class="form-control" placeholder="User identifier" required>
+      <small [style.color]="isUserAvailable ? '#00ffff' : '#ff4444'" style="font-size: 0.75rem;">
+        {{ userExistsMessage }}
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" [(ngModel)]="userData.email" class="form-control" placeholder="email@example.com" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" name="password" [(ngModel)]="userData.password" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Repeat Password</label>
+      <input type="password" name="repeat" [(ngModel)]="userData.repeatPassword" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-play w-100" [disabled]="!isUserAvailable">
+      Send Registration
+    </button>
+  </form>
+
+  <div *ngIf="message" class="mt-4 p-3 rounded title-8bit mx-auto" 
+       [style.backgroundColor]="isError ? 'rgba(255,0,0,0.2)' : 'rgba(0,255,255,0.2)'"
+       [style.color]="isError ? '#ff4444' : '#00ffff'"
+       [style.borderColor]="isError ? '#ff4444' : '#00ffff'"
+       style="font-size: 0.7rem; border: 1px solid; max-width: 400px; line-height: 1.5;">
+    <span *ngIf="!isError">🚀</span> <span *ngIf="isError">⚠️</span> {{ message }}
+  </div>
+</div>
